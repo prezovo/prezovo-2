@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prezovo | Presencia Digital Transatlántica</title>
+    <style>
+        /* Variables de color basadas en la web de referencia (Azul sofisticado, oro y blanco crema) */
+        :root {
+            --primary-blue: #0A192F;
+            --secondary-blue: #172A45;
+            --accent-gold: #C5A880;
+            --accent-gold-hover: #B3956D;
+            --text-dark: #333333;
+            --text-light: #F4F6F9;
+            --bg-light: #F8FAFC;
+            --bg-white: #FFFFFF;
+        }
+
+        /* Estilos Generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            color: var(--text-dark);
+            background-color: var(--bg-white);
+            line-height: 1.6;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: var(--primary-blue);
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--text-light);
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--accent-gold);
+        }
+
+        .cta-nav {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.6rem 1.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s ease;
+        }
+
+        .cta-nav:hover {
+            background-color: var(--accent-gold-hover);
+        }
+
+        /* Hero Section (Inspirado en el minimalismo corporativo y elegante) */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--text-light);
+            padding: 8rem 10% 6rem 10%;
+            text-align: center;
+        }
+
+        .tagline {
+            color: var(--accent-gold);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 2px;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.2;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #A8B2D1;
+            max-width: 600px;
+            margin: 0 auto 2.5rem auto;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-gold);
+            color: var(--primary-blue);
+            padding: 0.8rem 2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold-hover);
+            transform: translateY(-2px);
+        }
+
+        /* Secciones Comunes */
+        section {
+            padding: 5rem 10%;
+        }
+
+        .section-bg {
+            background-color: var(--bg-light);
+        }
+
+        .section-tag {
+            color: var(--accent-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            text-align: center;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            text-align: center;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto 3rem auto;
+        }
+
+        /* Bloques de Proceso (Cómo Funciona) */
+        .process-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .process-card {
+            background: var(--bg-white);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent-gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            position: relative;
+        }
+
+        .process-num {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: rgba(197, 168, 128, 0.2);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        .process-card h3 {
+            font-size: 1.25rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            margin-top: 0.5rem;
+        }
+
+        .process-card p {
+            color: #555;
+            font-size: 0.95rem;
+        }
+
+        /* Servicios */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--primary-blue);
+            color: var(--text-light);
+            padding: 3rem 2rem;
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card.featured {
+            background-color: var(--secondary-blue);
+            border: 2px solid var(--accent-gold);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            color: var(--bg-white);
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: #A8B2D1;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            flex-grow: 1;
+        }
+
+        .service-price {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 1rem;
+        }
+
+        /* Ventajas / Por qué Elegirnos */
+        .why-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .why-card {
+            text-align: left;
+            padding: 1rem;
+        }
+
+        .why-icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .why-card h3 {
+            font-size: 1.2rem;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Cobertura Geográfica Internacional */
+        .geo-section {
+            margin-top: 4rem;
+            text-align: center;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 3rem;
+        }
+
+        .geo-section p {
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            background-color: var(--bg-white);
+            border: 1px solid #E2E8F0;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        /* CTA Inferior */
+        .bottom-cta {
+            background: linear-gradient(135deg, var(--secondary-blue) 0%, var(--primary-blue) 100%);
+            color: var(--text-light);
+            text-align: center;
+            padding: 6rem 10%;
+        }
+
+        .bottom-cta h2 {
+            color: var(--bg-white);
+            margin-bottom: 1rem;
+        }
+
+        .bottom-cta p {
+            color: #A8B2D1;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-blue);
+            color: #A8B2D1;
+            text-align: center;
+            padding: 2rem 10%;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 { font-size: 2.2rem; }
+            nav { padding: 1rem 5%; }
+            section { padding: 4rem 5%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">Prez<span>ovo</span></div>
+        <a href="mailto:hello@prezovo.com" class="cta-nav">Auditoría Gratis</a>
+    </nav>
+
+    <!-- Hero / Encabezado principal -->
+    <header>
+        <div class="tagline">Estrategia Digital Transatlántica</div>
+        <h1>Llevamos tu negocio local al escenario digital global</h1>
+        <p>Analizamos tu situación actual y ejecutamos una modernización digital completa en menos de 2 semanas.</p>
+        <a href="mailto:hello@prezovo.com" class="btn-primary">Solicitar Consulta Gratuita</a>
+    </header>
+
+    <!-- Cómo funciona -->
+    <section class="section-bg">
+        <div class="section-tag">Metodología</div>
+        <h2>Sencillo, rápido y de alto nivel</h2>
+        <p class="subtitle">Un proceso optimizado y sin fricciones diseñado para respetar tu tiempo y maximizar resultados.</p>
+        
+        <div class="process-container">
+            <div class="process-card">
+                <div class="process-num">01</div>
+                <h3>Auditoría Integral</h3>
+                <p>Analizamos al detalle tu web actual, perfil de Google Maps y ecosistema digital para identificar deficiencias y fugas de clientes.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-num">02</div>
+                <h3>Propuesta a Medida</h3>
+                <p>Diseñamos un plan de acción estratégico adaptado exclusivamente a tus necesidades con un precio fijo cerrado, sin sorpresas finales.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-num">03</div>
+                <h3>Despliegue Remoto</h3>
+                <p>Nuestro equipo ejecuta todo el desarrollo. Tú solo supervisas y apruebas los avances. Todo listo en menos de 14 días.</p>
+            </div>
+            <div class="process-card">
+                <div class="process-num">04</div>
+                <h3>Impacto Inmediato</h3>
+                <p>Tu negocio escala posiciones donde tus clientes potenciales buscan activamente: Google, Maps e Instagram.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Servicios -->
+    <section>
+        <div class="section-tag">Soluciones corporativas</div>
+        <h2>Todo lo que necesitas para ser descubierto</h2>
+        <p class="subtitle">Servicios individuales o combinados con un estándar de ejecución impecable.</p>
+
+        <div class="services-container">
+            <div class="service-card">
+                <div>
+                    <h3>Sitio Web Profesional</h3>
+                    <p>Desarrollo web moderno, de carga ultra rápida y optimizado para dispositivos móviles. Diseñado estratégicamente para convertir visitas en clientes recurrentes.</p>
+                </div>
+                <div class="service-price">Desde 800€</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <h3>Optimización de Google Maps</h3>
+                    <p>Posicionamos tu negocio en los primeros lugares de las búsquedas locales. Incrementa drásticamente tu visibilidad y la afluencia de clientes físicos.</p>
+                </div>
+                <div class="service-price">Desde 300€</div>
+            </div>
+
+            <div class="service-card">
+                <div>
+                    <h3>Ecosistema de Redes Sociales</h3>
+                    <p>Configuración y diseño profesional de perfiles en Instagram y TikTok, manteniendo una identidad de marca cohesiva y una estrategia de contenido clara.</p>
+                </div>
+                <div class="service-price">Desde 400€</div>
+            </div>
+
+            <div class="service-card featured">
+                <div>
+                    <h3>Paquete Digital Completo</h3>
+                    <p>Sitio Web + Google Maps + Configuración de Redes Sociales. La solución definitiva de transformación digital para tu negocio en un único despliegue.</p>
+                </div>
+                <div class="service-price">Desde 1.400€ <span style="font-size: 0.8rem; font-weight: normal; block-size: auto; color: var(--accent-gold);">(Mejor Valor)</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Por qué Prezovo -->
+    <section class="section-bg">
+        <div class="section-tag">Ventaja Competitiva</div>
+        <h2>Entendemos las dinámicas de tu negocio</h2>
+        <p class="subtitle">Especializados en elevar negocios tradicionales que necesitan dar el salto digital con la máxima rigurosidad.</p>
+
+        <div class="why-container">
+            <div class="why-card">
+                <div class="why-icon">🎯</div>
+                <h3>Enfoque en Negocio Local</h3>
+                <p>Restaurantes, boutiques, clínicas y servicios profesionales. Sabemos exactamente qué funciona para atraer clientes de tu zona.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">⚡</div>
+                <h3>Garantía de Plazos</h3>
+                <p>Entrega garantizada en menos de 2 semanas. Sin retrasos interminables, sin burocracia. Valoramos la agilidad profesional.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">💼</div>
+                <h3>Criterio Internacional</h3>
+                <p>Nuestra metodología está respaldada por experiencia en economía y comercio internacional en entornos competitivos de Europa y EE. UU.</p>
+            </div>
+            <div class="why-card">
+                <div class="why-icon">🌍</div>
+                <h3>Operación 100% Remota</h3>
+                <p>Gestionamos la presencia digital de empresas en mercados clave internacionales sin importar las distancias físicas.</p>
+            </div>
+        </div>
+
+        <!-- Cobertura Geográfica -->
+        <div class="geo-section">
+            <p>Prestamos servicios globales en mercados de alta exigencia:</p>
+            <div class="badges">
+                <div class="badge"><span>🇦🇪</span> Emiratos Árabes (Dubái)</div>
+                <div class="badge"><span>🇺🇸</span> Estados Unidos</div>
+                <div class="badge"><span>🇬🇧</span> Reino Unido</div>
+                <div class="badge"><span>🇪🇸</span> España</div>
+                <div class="badge"><span>🇲🇹</span> Malta</div>
+                <div class="badge"><span>🇪🇺</span> Europa continental</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Llamada a la acción final -->
+    <section class="bottom-cta">
+        <h2>¿Preparado para multiplicar tu visibilidad online?</h2>
+        <p>Evaluamos tu presencia digital actual de manera totalmente gratuita y sin compromisos.</p>
+        <a href="mailto:hello@prezovo.com" class="btn-primary">Solicita tu Auditoría Gratis</a>
+    </section>
+
+    <!-- Pie de página -->
+    <footer>
+        <p>© 2026 Prezovo · Presencia Digital para Negocios Locales · hello@prezovo.com</p>
+    </footer>
+
+</body>
+</html>
